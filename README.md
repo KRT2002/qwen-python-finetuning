@@ -8,15 +8,16 @@ Fine-tuning [Qwen2.5-Coder-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-Co
 
 | Metric | Base Model | Fine-tuned Model |
 |---|---|---|
-| Syntax Validity | — | **93.2%** |
-| CodeBLEU | — | **0.724** |
-| Exact Match | — | 12.4% |
-| Avg Code Ratio | — | **0.91** |
-| Pass@1 (HumanEval) | — | **54.3%** |
-| Pass@10 (HumanEval) | — | **78.9%** |
-| LLM Judge Overall | — | **7.25 / 10** |
+| Syntax Validity | 96.8% | 95.2 |
+| CodeBLEU | 0.298 | 0.392 |
+| Avg Code Ratio | 0.43 | 0.92 |
+| Excess Explanation | 96.1% | 0.5%  |
+| Pass@1 (HumanEval) | 22.0% | 54.4% |
+| Pass@3 (HumanEval) | 48.2% | 71.4% |
+| Pass@5 (HumanEval) | 62.0% | 78.0% |
+| LLM Judge Overall | 6.25 / 10 | 6.68 / 10 |
 
-> Full metric breakdowns, per-sample results, and comparison plots are in [`evaluation_advanced/results/README.md`](evaluation_advanced/results/README.md).
+> The primary objective of fine-tuning was to eliminate verbose explanations from model outputs and produce clean, code-only responses. This goal was achieved — excess explanation dropped from 96.1% in the base model to just 0.5% after fine-tuning, and avg code ratio improved from 0.43 to 0.92, meaning the model now outputs mostly code with minimal prose. Beyond the core objective, the fine-tuned model also outperforms the base across all functional benchmarks: Pass@1 improved from 22.0% to 54.4%, Pass@3 from 48.2% to 71.4%, Pass@5 from 62.0% to 78.0%, and LLM Judge overall score from 6.25 to 6.68. Evaluation plots are available in `plots/`. For a detailed breakdown of how to interpret each metric, see [`evaluation_advanced/results/README.md`](evaluation_advanced/results/README.md).
 
 ---
 
