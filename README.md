@@ -73,7 +73,8 @@ tokenizer = AutoTokenizer.from_pretrained(model_id)
 model = AutoModelForCausalLM.from_pretrained(model_id, device_map="auto")
 
 prompt = "Write a Python function that checks if a number is prime."
-inputs = tokenizer(prompt, return_tensors="pt").to(model.device)
+modified_prompt = f"Instruction: {prompt}\nOutput:\n"
+inputs = tokenizer(modified_prompt, return_tensors="pt").to(model.device)
 outputs = model.generate(**inputs, max_new_tokens=256)
 print(tokenizer.decode(outputs[0], skip_special_tokens=True))
 ```
